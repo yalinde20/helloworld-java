@@ -32,6 +32,13 @@ jobs:
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
       - name : Build du jar
         run: mvn clean package -DskipTests
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          #  Artifact name. If the `archive` input is `false`, the name of the file uploaded will be the artifact name.
+          name: helloworld-${{ env.DEPLOY_ENV }}
+          #   A file, directory or wildcard pattern that describes what to upload.
+          path: target/helloworld-1.0.-SNAPSHOT.jar
   test:
     runs-on: ubuntu-24.04
     name: Run tests
@@ -57,5 +64,6 @@ jobs:
         run: 'echo "Environnement de test ! $DEPLOY_ENV"'
       - name: Exectution des tests unitaires
         run: mvn test
+
   
      
