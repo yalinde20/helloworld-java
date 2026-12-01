@@ -68,6 +68,7 @@ jobs:
   deploy:
     name: Deploy Application
     runs-on : ubuntu-24.04
+    needs: test
     steps:
       - name: Download a Build Artifact
         uses : action/download-artifact@v8.0.2
