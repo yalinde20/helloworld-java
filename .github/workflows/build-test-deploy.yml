@@ -32,4 +32,6 @@ jobs:
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
       - name : Build du jar
         run: mvn clean package -DskipTests
+      - name : test
+        run: mvn test
       
